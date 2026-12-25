@@ -1,0 +1,39 @@
+{
+  "input_version": "1.0",
+  "data_policy": "بيانات تجريبية اصطناعية محدودة — لا تحتوي أي بيانات شخصية حقيقية (بدون هاتف/بريد/عنوان/تاريخ ميلاد/صور حقيقية)",
+  "story_meta": {
+    "story_id": "salim_sweets_0001",
+    "title": "سليم والحلويات",
+    "language": "ar",
+    "topic_id": 1,
+    "target_pages": 8,
+    "created_at": "2026-12-18T10:48:35Z",
+    "version": "1.0"
+  },
+  "child_profile": {
+    "child_name": "سليم",
+    "age_group": "6-8",
+    "interests": ["الرسم", "اللعب بالكرة"],
+    "likes": ["الحلويات", "الشوكولاتة", "البسكويت"],
+    "dislikes": ["الخضروات", "النوم مبكراً"],
+    "favorite_character": "الأرنب الصغير",
+    "strengths": ["اللطف", "حُب المشاركة", "الفضول للتعلم"],
+    "behavioral_issue": "الإفراط في تناول الحلويات بدل الطعام الصحي",
+    "reference_images": ["assets/reference/salim_demo_ref.png"]
+  },
+  "educational_objective": {
+    "lesson": "الاعتدال في تناول الحلويات: الحلويات لذيذة لكن الإكثار منها يؤلم البطن ويقلل الطاقة، والاعتدال يجعل الجسم صحياً واللعب ممتعاً",
+    "skill_type": "health",
+    "success_criteria": "أن يستطيع الطفل ذكر سببين للاعتدال في الحلويات (ألم البطن / الطاقة للعب) دون تلقين أو تخويف"
+  },
+  "input_constraints": {
+    "max_chars_per_page": 180,
+    "forbidden_tones": ["تخويف", "عقاب", "سخرية", "تلقين مباشر"],
+    "tone": "لطيف، بسيط، مناسب لعمر 6-8",
+    "contains_pii": false,
+    "placeholders_pending": [
+      "T19a: صورة مرجعية تجريبية غير حساسة بدل الصور الحقيقية",
+      "T19: موافقة ولي الأمر قبل أي صور حقيقية"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "host": "127.0.0.1",
+  "port": 8027,
+  "provider_script": "doko_chat.py",
+  "exposed_models": [
+    {"id": "gpt-6-luna", "name": "GPT-6 Luna (Thinking - Doko)", "thinking": true, "locked": false},
+    {"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5 (Thinking - Doko)", "thinking": true, "locked": false}
+  ],
+  "strict_exposed_models": true,
+  "allow_internal_fallback": false,
+  "reasoning_forced": true,
+  "reasoning_effort": "low",
+  "web_search_chat_default": false,
+  "allow_web_search_with_tools": false,
+  "max_total_chars": 58000,
+  "proxy": {"mode": "none", "single_proxy": "", "custom_proxies": [], "proxies_file": "proxies/custom_proxies.txt"},
+  "rate_limit": {"min_delay_sec": 10, "max_delay_sec": 15},
+  "refusal_guard": {"enabled": true, "threshold": 2}
+}

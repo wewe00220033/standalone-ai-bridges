@@ -1,0 +1,356 @@
+{
+  "_readme": [
+    "قدرات الأدوات ومحفزاتها. أي تعديل هنا يسري من أول طلب بعده، بدون تعديل بايثون وبدون ريستارت.",
+    "phrases: كلمات أو عبارات كاملة بأي إملاء (أ/ا، ة/ه). patterns: تعبيرات regex على نص مطبّع بحروف صغيرة.",
+    "strong: يفعّل القدرة دائماً. weak: يفعّلها فقط لو الرسالة مش بتتكلم عن ملف أو مجلد محلي.",
+    "match: إزاي نعرف إن أداة عندها القدرة (مقاطع الاسم 3، اسم باراميتر 2، الوصف 1، والحد الأدنى 3).",
+    "mode=replace: القائمة هنا هي الكاملة. من غيرها: اللي هنا يتضاف على الجدول المدمج. enabled=false يلغي القدرة.",
+    "expand=family: تظهر كل أدوات القدرة. if_missing: لجولة الإصلاح فقط، ولو مفيش أداة منها ظاهرة."
+  ],
+  "version": 1,
+  "limits": {
+    "max_rendered_tools": 20,
+    "inherit_user_turns": 3
+  },
+  "capabilities": {
+    "web_research": {
+      "mode": "replace",
+      "expand": "family",
+      "match": {
+        "name_tokens": [
+          "web",
+          "websearch",
+          "webfetch",
+          "fetch",
+          "browse",
+          "browser",
+          "crawl",
+          "crawler",
+          "scrape",
+          "scraper",
+          "http",
+          "internet",
+          "serp"
+        ],
+        "params": [
+          "url",
+          "urls",
+          "uri",
+          "search_query"
+        ],
+        "description": [
+          "\\bweb\\b",
+          "\\binternet\\b",
+          "\\bonline\\b",
+          "\\bwebsites?\\b",
+          "\\bsearch\\s+engine\\b"
+        ]
+      },
+      "strong": {
+        "phrases": [
+          "github",
+          "gitlab",
+          "reddit",
+          "hacker news",
+          "hackernews",
+          "lobsters",
+          "stack overflow",
+          "stackoverflow",
+          "hugging face",
+          "huggingface",
+          "search the web",
+          "web search",
+          "online",
+          "جيت هاب",
+          "جيتهاب",
+          "ريديت",
+          "مصادر حية",
+          "مصادر موثوقة",
+          "مصادر رسمية",
+          "مصادر خارجية",
+          "مصادر أونلاين",
+          "بحث حي",
+          "النت",
+          "الإنترنت",
+          "أونلاين",
+          "الويب"
+        ],
+        "patterns": [
+          "مصادر\\s+(?:\\w+\\s+){0,2}(?:حيه|موثوقه|رسميه|خارجيه)",
+          "https?://"
+        ]
+      },
+      "weak": {
+        "phrases": [
+          "ابحث",
+          "ابحثلي",
+          "بحث",
+          "توثيق",
+          "مستودعات",
+          "مستودع",
+          "research",
+          "documentation",
+          "repositories",
+          "latest version",
+          "release notes",
+          "أحدث إصدار",
+          "آخر إصدار"
+        ],
+        "patterns": []
+      },
+      "denied": [
+        "انترنت|النت|الويب|اونلاين|\\bweb\\b|\\binternet\\b|\\bonline\\b|\\bbrows\\w*"
+      ]
+    },
+    "orchestration_workers": {
+      "mode": "replace",
+      "expand": "family",
+      "match": {
+        "names": [
+          "task"
+        ],
+        "name_tokens": [
+          "subagent",
+          "subagents",
+          "spawn",
+          "delegate",
+          "worker",
+          "workers",
+          "orchestrator",
+          "swarm",
+          "crew"
+        ],
+        "params": [
+          "subagent_type",
+          "agent",
+          "agents",
+          "workers"
+        ],
+        "description": [
+          "\\bsub-?agents?\\b",
+          "\\bworkers?\\b",
+          "\\bdelegat\\w+",
+          "\\bspawns?\\b"
+        ],
+        "namespace_siblings": true
+      },
+      "strong": {
+        "phrases": [
+          "فوض",
+          "توازي",
+          "متوازي",
+          "متوازية",
+          "عمال مستقلين",
+          "عمال فرعيين",
+          "وكلاء",
+          "وكيل فرعي",
+          "وكيل مساعد",
+          "وكيل منفذ",
+          "مهمة فرعية",
+          "مهام فرعية",
+          "اقسم الشغل",
+          "delegate",
+          "worker",
+          "workers",
+          "spawn",
+          "subagent",
+          "subagents",
+          "sub agent",
+          "sub agents",
+          "sub-agent",
+          "sub-agents",
+          "helper agent",
+          "in parallel",
+          "swarm"
+        ],
+        "patterns": [
+          "(?<!\\w)(?:معاك|شغل|شغللي|استخدم|هات|وزع|وزعها|وزعه|عبر|كام|كذا|عده|\\d+)\\s+(?:(?:معاك|علي|لي|كام|كذا|عده|\\d+)\\s+){0,2}(?:ال)?عمال(?!\\w)(?!\\s+[يبت]\\w*(?<!وا)(?!\\w))",
+          "(?<!\\w)[وفب]?(?:ال|لل)عمال(?!\\w)",
+          "(?<!\\w)وزع\\s+(?:\\w+\\s+){0,4}علي\\s+(?:ال)?(?:عمال|عاملين|وكلاء)(?!\\w)",
+          "(?<!\\w)شغل\\s+معاك(?!\\w)(?!\\s+(?:ده|دي|دا|ال))",
+          "(?<!\\w)كل\\s+(?:عامل|وكيل)(?!\\w)",
+          "(?<!\\w)(?:شغل|فوض|وزع\\s+علي|عبر)\\s+(?:ال)?عامل(?:ين)?(?!\\w)(?!\\s+اي)",
+          "(?<!\\w)(?:ال)?عامل(?:ين)?\\s+(?:ال)?(?:فرعي|منفذ|مستقل|مساعد)\\w*",
+          "(?<!\\w)فريق\\s+(?:ال)?(?:عمال|وكلاء|عاملين|agents?|workers?)(?!\\w)",
+          "(?<!\\w)(?:شغل|كون|استخدم|هات|جهز)\\s+(?:معاك\\s+|لي\\s+)?(?:ال)?فريق(?!\\w)"
+        ]
+      },
+      "weak": {
+        "phrases": [],
+        "patterns": []
+      },
+      "denied": [
+        "عمال|عاملين|وكلاء|وكيل|\\bworkers?\\b|\\bsub-?agents?\\b|\\bspawn"
+      ]
+    },
+    "file_mutation": {
+      "mode": "replace",
+      "expand": "if_missing",
+      "match": {
+        "name_tokens": [
+          "write",
+          "edit",
+          "patch",
+          "multiedit",
+          "apply",
+          "mkdir"
+        ],
+        "params": [
+          "patchtext",
+          "newstring",
+          "new_string",
+          "file_content"
+        ],
+        "description": [
+          "\\b(?:writes?|edits?|modif\\w+|creates?)\\s+(?:\\w+\\s+){0,2}files?\\b"
+        ]
+      },
+      "strong": {
+        "phrases": [],
+        "patterns": []
+      },
+      "weak": {
+        "phrases": [],
+        "patterns": []
+      },
+      "denied": [
+        "قرص|جهازك|مجلد|ملف|\\bdisk\\b|\\bfiles?\\b|\\bfolders?\\b|\\bfilesystem\\b"
+      ]
+    },
+    "workspace_read": {
+      "mode": "replace",
+      "expand": "if_missing",
+      "match": {
+        "name_tokens": [
+          "read",
+          "glob",
+          "grep"
+        ],
+        "params": [],
+        "description": [
+          "\\b(?:reads?|lists?|search\\w*)\\s+(?:\\w+\\s+){0,2}files?\\b"
+        ]
+      },
+      "strong": {
+        "phrases": [],
+        "patterns": []
+      },
+      "weak": {
+        "phrases": [],
+        "patterns": []
+      },
+      "denied": [
+        "(?:قراءه|اقرا|فحص|افحص)\\s+\\w*(?:ملف|مجلد)|\\bread\\s+(?:\\w+\\s+){0,2}files?\\b"
+      ]
+    },
+    "skills": {
+      "mode": "replace",
+      "expand": "family",
+      "match": {
+        "name_tokens": [
+          "skill",
+          "skills"
+        ],
+        "params": [],
+        "description": []
+      },
+      "strong": {
+        "phrases": [
+          "skill",
+          "skills",
+          "سكيل",
+          "مهارة",
+          "مهارات"
+        ],
+        "patterns": []
+      },
+      "weak": {
+        "phrases": [],
+        "patterns": []
+      },
+      "denied": [
+        "مهارات|مهاره|\\bskills?\\b"
+      ]
+    },
+    "vision_read": {
+      "mode": "replace",
+      "expand": "family",
+      "match": {
+        "name_tokens": [
+          "vision",
+          "ocr",
+          "screenshot"
+        ],
+        "params": [
+          "image_path",
+          "image_url",
+          "pdf_path"
+        ],
+        "description": [
+          "\\bocr\\b",
+          "\\bscanned\\b",
+          "\\bscreenshots?\\b",
+          "\\bvision\\b"
+        ]
+      },
+      "strong": {
+        "phrases": [
+          "ocr",
+          "screenshot",
+          "scanned",
+          "سكرين",
+          "ممسوح ضوئيا",
+          "اقرا الصورة",
+          "شوف الصورة",
+          "النص من الصورة"
+        ],
+        "patterns": []
+      },
+      "weak": {
+        "phrases": [],
+        "patterns": []
+      },
+      "denied": [
+        "(?:رؤيه|اشوف|قراءه)\\s+(?:ال)?صور|\\b(?:see|view)\\s+(?:\\w+\\s+){0,2}images?\\b"
+      ]
+    },
+    "image_generation": {
+      "mode": "replace",
+      "expand": "family",
+      "match": {
+        "name_tokens": [
+          "doko",
+          "img",
+          "image",
+          "images",
+          "txt2img",
+          "img2img"
+        ],
+        "params": [
+          "aspect_ratio",
+          "negative_prompt"
+        ],
+        "description": [
+          "\\bgenerat\\w+\\s+(?:\\w+\\s+){0,2}images?\\b"
+        ]
+      },
+      "strong": {
+        "phrases": [
+          "ارسم",
+          "ارسملي"
+        ],
+        "patterns": [
+          "(?<!\\w)ولد(?:لي)?\\s+(?:\\d+\\s+)?(?:ال)?صور",
+          "\\bgenerate\\s+(?:\\w+\\s+){0,2}images?\\b"
+        ]
+      },
+      "weak": {
+        "phrases": [],
+        "patterns": []
+      },
+      "denied": [
+        "توليد\\s+(?:ال)?صور|\\bgenerat\\w+\\s+images?\\b"
+      ]
+    }
+  }
+}

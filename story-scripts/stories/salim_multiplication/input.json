@@ -1,0 +1,29 @@
+{
+  "input_version": "1.0",
+  "data_policy": "بيانات تجريبية اصطناعية محدودة — لا تحتوي أي بيانات شخصية حقيقية (بدون هاتف/بريد/عنوان/تاريخ ميلاد/صور حقيقية)",
+  "story_meta": {
+    "story_id": "salim_multiplication_0001",
+    "title": "سليم وجداول الضرب 5 و10",
+    "language": "ar",
+    "topic_id": 5,
+    "target_pages": 8,
+    "created_at": "2026-12-18T14:35:00Z",
+    "version": "1.0"
+  },
+  "child_profile": {
+    "child_name": "سليم",
+    "age_group": "6-8",
+    "interests": ["النجوم", "الألغاز"],
+    "likes": ["العد", "التحديات", "النجاح"],
+    "dislikes": ["الملل", "الجلوس طويلاً"],
+    "favorite_character": "النجم الصغير",
+    "strengths": ["الفضول", "حل المشكلات", "التركيز"],
+    "behavioral_issue": "التسرع في الإجابة دون التحقق",
+    "reference_images": ["assets/reference/salim_demo_ref.png"]
+  },
+  "educational_objective": {
+    "lesson": "جدولا الضرب 5 و10 سهلان وممتعان بالتدريب اليومي: الضرب في 5 يعني العد بالخمسات، والضرب في 10 يعني إضافة صفر",
+    "skill_type": "academic",
+    "success_criteria": "أن يستطيع الطفل حل 3 مسائل ضرب من جدول 5 و3 مسائل من جدول 10 بشكل صحيح دون مساعدة"
+  }
+}

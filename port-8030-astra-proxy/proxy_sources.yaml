@@ -1,0 +1,988 @@
+# =============================================================================
+# Curated Proxy Sources Registry — 110 Live-Verified Quality Sources
+# Tiers: private (auth) | checked (pre-validated repos/v4) | curated_api | public_socks5 | public
+# Selection policy: Shuffle-Bag Random (never sequential) + Cooldown + Quality Weighting
+# =============================================================================
+version: 2
+policy:
+  selection_mode: "weighted_shuffle_bag"
+  samples_k: 3
+  max_p95_ms: 1500
+  max_jitter: 0.5
+  min_success_ratio: 0.65
+  tcp_timeout_sec: 1.4
+  probe_timeout_sec: 2.2
+  target_ready_min: 15
+  harvest_target_per_cycle: 12
+  max_sources_per_cycle: 14
+  max_budget_sec_per_cycle: 35
+  per_source_budget_sec: 5.0
+  max_candidates_per_source: 80
+  max_probe_per_source: 30
+  probe_workers: 32
+  source_cooldown_base_sec: 30
+  source_cooldown_cap_sec: 3600
+sources:
+  - id: "api_proxyscrape_com_v4_free_proxy_list_get_s"
+    url: "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=socks5&timeout=3000&proxy_format=protocolipport&format=text"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 5.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 211
+  - id: "raw_githubusercontent_com_dpangestuw_free_pr"
+    url: "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/main/socks5_proxies.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 5.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2803
+  - id: "raw_githubusercontent_com_iplocate_free__3"
+    url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/socks5.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 5.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 461
+  - id: "raw_githubusercontent_com_komutan234_pro_2"
+    url: "https://raw.githubusercontent.com/komutan234/Proxy-List-Free/main/proxies/socks5.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 5.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2714
+  - id: "raw_githubusercontent_com_monosans_proxy_2"
+    url: "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 5.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 162
+  - id: "raw_githubusercontent_com_clearproxy_che_3"
+    url: "https://raw.githubusercontent.com/ClearProxy/checked-proxy-list/main/socks5/raw/all.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 545
+  - id: "raw_githubusercontent_com_proxyscrape_fr_4"
+    url: "https://raw.githubusercontent.com/proxyscrape/free-proxy-list/main/proxies/protocols/socks5/data.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 517
+  - id: "raw_githubusercontent_com_skillter_proxy_3"
+    url: "https://raw.githubusercontent.com/Skillter/ProxyGather/master/proxies/working-proxies-socks5.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 277
+  - id: "raw_githubusercontent_com_vakhov_fresh_p_3"
+    url: "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 21
+  - id: "api_proxyscrape_com_v2_socks5"
+    url: "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=socks5&timeout=10000&country=all&simplified=true"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 447
+  - id: "proxylist_geonode_com_api_proxy_list_des_3"
+    url: "https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=socks5"
+    tier: "curated_api"
+    parser: "json_geonode"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 500
+  - id: "raw_githubusercontent_com_proxifly_free__4"
+    url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 5736
+  - id: "api_openproxylist_xyz_socks5_txt"
+    url: "https://api.openproxylist.xyz/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 8766
+  - id: "raw_githubusercontent_com_aliilapro_prox_2"
+    url: "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 483
+  - id: "raw_githubusercontent_com_hookzof_socks5_lis"
+    url: "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 5736
+  - id: "raw_githubusercontent_com_mmpx12_proxy_l_3"
+    url: "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 279
+  - id: "raw_githubusercontent_com_rdavydov_proxy_4"
+    url: "https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 247
+  - id: "raw_githubusercontent_com_shiftytr_proxy_3"
+    url: "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 279
+  - id: "raw_githubusercontent_com_thespeedx_prox_3"
+    url: "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2359
+  - id: "raw_githubusercontent_com_zaeem20_free_p_3"
+    url: "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 63
+  - id: "raw_githubusercontent_com_zevtyardt_prox_3"
+    url: "https://raw.githubusercontent.com/zevtyardt/proxy-list/main/socks5.txt"
+    tier: "public_socks5"
+    parser: "raw_lines"
+    protocol: "socks5h"
+    weight: 4.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 23131
+  - id: "api_proxyscrape_com_v4_free_proxy_list_g_2"
+    url: "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=socks4&timeout=3000&proxy_format=protocolipport&format=text"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 117
+  - id: "raw_githubusercontent_com_clearproxy_che_2"
+    url: "https://raw.githubusercontent.com/ClearProxy/checked-proxy-list/main/socks4/raw/all.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 139
+  - id: "raw_githubusercontent_com_dpangestuw_fre_3"
+    url: "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/main/socks4_proxies.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 3122
+  - id: "raw_githubusercontent_com_iplocate_free__4"
+    url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/socks4.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 93
+  - id: "raw_githubusercontent_com_komutan234_pro_3"
+    url: "https://raw.githubusercontent.com/komutan234/Proxy-List-Free/main/proxies/socks4.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2827
+  - id: "raw_githubusercontent_com_proxyscrape_fr_3"
+    url: "https://raw.githubusercontent.com/proxyscrape/free-proxy-list/main/proxies/protocols/socks4/data.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 162
+  - id: "raw_githubusercontent_com_skillter_proxy_2"
+    url: "https://raw.githubusercontent.com/Skillter/ProxyGather/master/proxies/working-proxies-socks4.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 167
+  - id: "raw_githubusercontent_com_vakhov_fresh_p_2"
+    url: "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks4.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 165
+  - id: "api_proxyscrape_com_v2_socks4"
+    url: "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=socks4&timeout=10000&country=all&simplified=true"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 185
+  - id: "proxylist_geonode_com_api_proxy_list_desc_so"
+    url: "https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=socks4"
+    tier: "curated_api"
+    parser: "json_geonode"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 500
+  - id: "raw_githubusercontent_com_monosans_proxy_3"
+    url: "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks4.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 398
+  - id: "raw_githubusercontent_com_proxifly_free__5"
+    url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks4/data.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 3.5
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 558
+  - id: "api_proxyscrape_com_v4_free_proxy_list_get_h"
+    url: "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=http&timeout=3000&proxy_format=protocolipport&format=text"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 257
+  - id: "raw_githubusercontent_com_clearproxy_checked"
+    url: "https://raw.githubusercontent.com/ClearProxy/checked-proxy-list/main/http/raw/all.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 123
+  - id: "raw_githubusercontent_com_dpangestuw_fre_2"
+    url: "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/main/http_proxies.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 4929
+  - id: "raw_githubusercontent_com_iplocate_free__2"
+    url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/https.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 26
+  - id: "raw_githubusercontent_com_iplocate_free_prox"
+    url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/http.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 709
+  - id: "raw_githubusercontent_com_komutan234_proxy_l"
+    url: "https://raw.githubusercontent.com/komutan234/Proxy-List-Free/main/proxies/http.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 3563
+  - id: "raw_githubusercontent_com_proxyscrape_fr_2"
+    url: "https://raw.githubusercontent.com/proxyscrape/free-proxy-list/main/proxies/protocols/http/data.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 899
+  - id: "raw_githubusercontent_com_proxyscrape_free_p"
+    url: "https://raw.githubusercontent.com/proxyscrape/free-proxy-list/main/proxies/protocols/https/data.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 239
+  - id: "raw_githubusercontent_com_skillter_proxygath"
+    url: "https://raw.githubusercontent.com/Skillter/ProxyGather/master/proxies/working-proxies-http.txt"
+    tier: "checked"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 283
+  - id: "api_proxyscrape_com_v2_http"
+    url: "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=10000&country=all&ssl=all&anonymity=all&simplified=true"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 711
+  - id: "api_proxyscrape_com_v2_https"
+    url: "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=https"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1598
+  - id: "proxylist_geonode_com_api_proxy_list_des_2"
+    url: "https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=http%2Chttps"
+    tier: "curated_api"
+    parser: "json_geonode"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 500
+  - id: "proxylist_geonode_com_api_proxy_list_desc_ht"
+    url: "https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=https"
+    tier: "curated_api"
+    parser: "json_geonode"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 500
+  - id: "raw_githubusercontent_com_proxifly_free__3"
+    url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/https/data.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 927
+  - id: "api_openproxylist_xyz_https_txt"
+    url: "https://api.openproxylist.xyz/https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 6536
+  - id: "free_proxy_list_net_en_ssl_proxy_html"
+    url: "https://free-proxy-list.net/en/ssl-proxy.html"
+    tier: "public"
+    parser: "html_or_regex"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 100
+  - id: "proxyspace_pro_https_txt"
+    url: "https://proxyspace.pro/https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 3336
+  - id: "raw_githubusercontent_com_aslisk_proxyhttps_"
+    url: "https://raw.githubusercontent.com/aslisk/proxyhttps/main/https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2918
+  - id: "raw_githubusercontent_com_ercindedeoglu__2"
+    url: "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 3255
+  - id: "raw_githubusercontent_com_jetkai_proxy_l_2"
+    url: "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2161
+  - id: "raw_githubusercontent_com_mmpx12_proxy_list_"
+    url: "https://raw.githubusercontent.com/mmpx12/proxy-list/master/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 440
+  - id: "raw_githubusercontent_com_roosterkid_openpro"
+    url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 150
+  - id: "raw_githubusercontent_com_sunny9577_prox_2"
+    url: "https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/proxies.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1372
+  - id: "raw_githubusercontent_com_tsprnay_proxy__2"
+    url: "https://raw.githubusercontent.com/Tsprnay/Proxy-lists/master/proxies/https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 52789
+  - id: "raw_githubusercontent_com_vann_dev_proxy_2"
+    url: "https://raw.githubusercontent.com/Vann-Dev/proxy-list/main/proxies/https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 3109
+  - id: "raw_githubusercontent_com_zloi_user_hide_2"
+    url: "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "https"
+    weight: 2.2
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 893
+  - id: "api_openproxylist_xyz_socks4_txt"
+    url: "https://api.openproxylist.xyz/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 5167
+  - id: "raw_githubusercontent_com_aliilapro_proxy_so"
+    url: "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 172
+  - id: "raw_githubusercontent_com_mmpx12_proxy_l_2"
+    url: "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 661
+  - id: "raw_githubusercontent_com_prxchk_proxy_l_2"
+    url: "https://raw.githubusercontent.com/prxchk/proxy-list/main/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 32
+  - id: "raw_githubusercontent_com_rdavydov_proxy_2"
+    url: "https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 630
+  - id: "raw_githubusercontent_com_roosterkid_ope_2"
+    url: "https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS4_RAW.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 150
+  - id: "raw_githubusercontent_com_shiftytr_proxy_2"
+    url: "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 661
+  - id: "raw_githubusercontent_com_thespeedx_prox_2"
+    url: "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2711
+  - id: "raw_githubusercontent_com_zaeem20_free_p_2"
+    url: "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 38
+  - id: "raw_githubusercontent_com_zevtyardt_prox_2"
+    url: "https://raw.githubusercontent.com/zevtyardt/proxy-list/main/socks4.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "socks4"
+    weight: 2.0
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 21538
+  - id: "api_proxyscrape_com_http"
+    url: "https://api.proxyscrape.com/?request=getproxies&proxytype=http&timeout=10000&country=all&ssl=yes&anonymity=all"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 164
+  - id: "api_proxyscrape_com_v3_free_proxy_list_get"
+    url: "https://api.proxyscrape.com/v3/free-proxy-list/get?request=displayproxies&proxy_format=protocolipport&format=text"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1524
+  - id: "raw_githubusercontent_com_monosans_proxy_lis"
+    url: "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1519
+  - id: "raw_githubusercontent_com_proxifly_free__2"
+    url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 12273
+  - id: "raw_githubusercontent_com_proxifly_free_prox"
+    url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt"
+    tier: "curated_api"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 5739
+  - id: "api_openproxylist_xyz_http_txt"
+    url: "https://api.openproxylist.xyz/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 7285
+  - id: "fineproxy_org_free_proxy"
+    url: "https://fineproxy.org/free-proxy/"
+    tier: "public"
+    parser: "html_or_regex"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1001
+  - id: "free_proxy_list_net"
+    url: "https://free-proxy-list.net/"
+    tier: "public"
+    parser: "html_or_regex"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 300
+  - id: "free_proxy_list_net_anonymous_proxy_html"
+    url: "https://free-proxy-list.net/anonymous-proxy.html"
+    tier: "public"
+    parser: "html_or_regex"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 200
+  - id: "free_proxy_list_net_uk_proxy_html"
+    url: "https://free-proxy-list.net/uk-proxy.html"
+    tier: "public"
+    parser: "html_or_regex"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 70
+  - id: "hide_mn_en_proxy_list"
+    url: "https://hide.mn/en/proxy-list/"
+    tier: "public"
+    parser: "html_table"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 64
+  - id: "proxyspace_pro_http_txt"
+    url: "https://proxyspace.pro/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 5055
+  - id: "raw_githubusercontent_com_aliilapro_proxy_ht"
+    url: "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 697
+  - id: "raw_githubusercontent_com_anonym0uswork1221_"
+    url: "https://raw.githubusercontent.com/Anonym0usWork1221/Free-Proxies/main/proxy_files/http_proxies.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 6977
+  - id: "raw_githubusercontent_com_b4rc0de_tm_proxy_l"
+    url: "https://raw.githubusercontent.com/B4RC0DE-TM/proxy-list/main/HTTP.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 3186
+  - id: "raw_githubusercontent_com_clarketm_proxy_lis"
+    url: "https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 400
+  - id: "raw_githubusercontent_com_ercindedeoglu_http"
+    url: "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 65762
+  - id: "raw_githubusercontent_com_hendrikbgr_free_pr"
+    url: "https://raw.githubusercontent.com/Hendrikbgr/Free-Proxy-Repo/master/proxy_list.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 685
+  - id: "raw_githubusercontent_com_im_razvan_proxy_li"
+    url: "https://raw.githubusercontent.com/im-razvan/proxy_list/main/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 268
+  - id: "raw_githubusercontent_com_jetkai_proxy_list_"
+    url: "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1801
+  - id: "raw_githubusercontent_com_murongpig_proxy_ma"
+    url: "https://raw.githubusercontent.com/MuRongPIG/Proxy-Master/main/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 101628
+  - id: "raw_githubusercontent_com_proxy4parsing_prox"
+    url: "https://raw.githubusercontent.com/proxy4parsing/proxy-list/main/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 19031
+  - id: "raw_githubusercontent_com_prxchk_proxy_list_"
+    url: "https://raw.githubusercontent.com/prxchk/proxy-list/main/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 58
+  - id: "raw_githubusercontent_com_rdavydov_proxy_3"
+    url: "https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 554
+  - id: "raw_githubusercontent_com_rdavydov_proxy_lis"
+    url: "https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies_anonymous/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 190
+  - id: "raw_githubusercontent_com_saisuiu_lionkings_"
+    url: "https://raw.githubusercontent.com/saisuiu/Lionkings-Http-Proxys-Proxies/main/free.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1000
+  - id: "raw_githubusercontent_com_shiftytr_proxy_lis"
+    url: "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 40
+  - id: "raw_githubusercontent_com_sunny9577_proxy_sc"
+    url: "https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/generated/http_proxies.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 1103
+  - id: "raw_githubusercontent_com_thespeedx_proxy_li"
+    url: "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 2992
+  - id: "raw_githubusercontent_com_tsprnay_proxy_list"
+    url: "https://raw.githubusercontent.com/Tsprnay/Proxy-lists/master/proxies/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 144178
+  - id: "raw_githubusercontent_com_tuanminpay_live_pr"
+    url: "https://raw.githubusercontent.com/tuanminpay/live-proxy/master/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 9026
+  - id: "raw_githubusercontent_com_vakhov_fresh_proxy"
+    url: "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 524
+  - id: "raw_githubusercontent_com_vann_dev_proxy_lis"
+    url: "https://raw.githubusercontent.com/Vann-Dev/proxy-list/main/proxies/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 8418
+  - id: "raw_githubusercontent_com_zaeem20_free_proxi"
+    url: "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 82
+  - id: "raw_githubusercontent_com_zevtyardt_proxy_li"
+    url: "https://raw.githubusercontent.com/zevtyardt/proxy-list/main/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 63799
+  - id: "raw_githubusercontent_com_zloi_user_hideip_m"
+    url: "https://raw.githubusercontent.com/zloi-user/hideip.me/main/http.txt"
+    tier: "public"
+    parser: "raw_lines"
+    protocol: "http"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 137
+  - id: "www_sslproxies_org"
+    url: "https://www.sslproxies.org/"
+    tier: "public"
+    parser: "html_or_regex"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 100
+  - id: "www_us_proxy_org"
+    url: "https://www.us-proxy.org/"
+    tier: "public"
+    parser: "html_or_regex"
+    protocol: "unknown"
+    weight: 0.6
+    headers_profile: "browser"
+    enabled: true
+    verified_candidates: 197

@@ -1,0 +1,39 @@
+{
+  "input_version": "1.0",
+  "data_policy": "بيانات تجريبية اصطناعية محدودة — لا تحتوي أي بيانات شخصية حقيقية (بدون هاتف/بريد/عنوان/تاريخ ميلاد/صور حقيقية)",
+  "story_meta": {
+    "story_id": "salim_honesty_0002",
+    "title": "سليم والصدق",
+    "language": "ar",
+    "topic_id": 2,
+    "target_pages": 8,
+    "created_at": "2026-12-18T11:02:00Z",
+    "version": "1.0"
+  },
+  "child_profile": {
+    "child_name": "سليم",
+    "age_group": "6-8",
+    "interests": ["الرسم", "اللعب بالكرة"],
+    "likes": ["الحلويات", "الشوكولاتة", "البسكويت"],
+    "dislikes": ["الخضروات", "النوم مبكراً"],
+    "favorite_character": "الأرنب الصغير",
+    "strengths": ["اللطف", "حُب المشاركة", "الفضول للتعلم"],
+    "behavioral_issue": "إخفاء الحقيقة عند الخوف من العتاب",
+    "reference_images": ["assets/reference/salim_demo_ref.png"]
+  },
+  "educational_objective": {
+    "lesson": "الصدق يجلب راحة القلب وثقة الآخرين: قول الحقيقة أفضل دائماً حتى عند الخطأ، والاعتذار شجاعة جميلة",
+    "skill_type": "moral",
+    "success_criteria": "أن يستطيع الطفل ذكر سببين لقول الحقيقة (راحة القلب / ثقة الآخرين) دون تلقين أو تخويف"
+  },
+  "input_constraints": {
+    "max_chars_per_page": 180,
+    "forbidden_tones": ["تخويف", "عقاب", "سخرية", "تلقين مباشر"],
+    "tone": "لطيف، بسيط، مناسب لعمر 6-8",
+    "contains_pii": false,
+    "placeholders_pending": [
+      "T19a: صورة مرجعية تجريبية غير حساسة بدل الصور الحقيقية",
+      "T19: موافقة ولي الأمر قبل أي صور حقيقية"
+    ]
+  }
+}

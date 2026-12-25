@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "story_storyboard.schema.json",
+  "title": "Story Storyboard — قصة أطفال مخصصة",
+  "description": "هيكل JSON منظم لمخرجات قصة أطفال مخصصة: بيانات الطفل، الهدف التعليمي، والمشاهد صفحة-بصفحة (القرار D09).",
+  "type": "object",
+  "required": ["story_meta", "child_profile", "educational_objective", "scenes"],
+  "properties": {
+    "story_meta": {
+      "type": "object",
+      "required": ["story_id", "title", "language", "topic_id", "target_pages", "created_at"],
+      "properties": {
+        "story_id": { "type": "string", "description": "معرف فريد للقصة مثل story_0001" },
+        "title": { "type": "string" },
+        "language": { "type": "string", "enum": ["ar", "en", "ar+en"], "description": "لغة القصة (دعم RTL للعربية)" },
+        "topic_id": { "type": "integer", "minimum": 1, "maximum": 5, "description": "رقم الموضوع من المواضيع الخمسة المعتمدة" },
+        "target_pages": { "type": "integer", "minimum": 4, "maximum": 24 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "version": { "type": "string", "default": "1.0" }
+      }
+    },
+    "child_profile": {
+      "type": "object",
+      "required": ["child_name", "age_group"],
+      "properties": {
+        "child_name": { "type": "string", "description": "اسم الطفل بطل القصة" },
+        "age_group": { "type": "string", "enum": ["3-5", "6-8", "9-12"], "description": "الفئة العمرية (لا أعمار رقمية مؤكدة بعد)" },
+        "interests": { "type": "array", "items": { "type": "string" } },
+        "likes": { "type": "array", "items": { "type": "string" } },
+        "dislikes": { "type": "array", "items": { "type": "string" } },
+        "favorite_character": { "type": "string", "description": "البطل المفضل عند الطفل" },
+        "favorite_character_image": { "type": "string", "description": "مسار صورة البطل المفضل (اختياري)" },
+        "strengths": { "type": "array", "items": { "type": "string" }, "description": "نقاط القوة المطلوب تنميتها" },
+        "behavioral_issue": { "type": "string", "description": "المشكلة السلوكية المستهدف تحسينها" },
+        "reference_images": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "مسارات الصور المرجعية الواضحة للطفل — أساس ثبات الشخصية (D06)"
+        }
+      }
+    },
+    "educational_objective": {
+      "type": "object",
+      "required": ["lesson"],
+      "properties": {
+        "lesson": { "type": "string", "description": "الدرس/المهارة المستهدفة" },
+        "skill_type": { "type": "string", "enum": ["behavioral", "academic", "moral", "religious", "health"] },
+        "success_criteria": { "type": "string", "description": "معيار فهم الطفل للرسالة دون تلقين (D14)" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 8,
+      "description": "مشاهد القصة صفحة-بصفحة — وصف مستقل لكل مشهد (D08). القصة القياسية 8 مشاهد كحد أدنى، ويجب أن يتطابق عدد المشاهد مع story_meta.target_pages وأن تكون قيم page_number فريدة بلا تكرار (يُفرض ذلك في T11a عبر اختبار آلي مخصص)",
+      "items": {
+        "type": "object",
+        "required": ["page_number", "text", "scene_description", "image_prompt", "text_position", "generation_status"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "text": { "type": "string", "description": "النص القصير الظاهر على الصفحة" },
+          "scene_description": { "type": "string", "description": "وصف المشهد سردياً" },
+          "image_prompt": { "type": "string", "description": "برومبت توليد الصورة المستقل لهذا المشهد" },
+          "reference_image": { "type": "string", "description": "مسار الصورة المرجعية المستخدمة لثبات ملامح الطفل" },
+          "characters": { "type": "array", "items": { "type": "string" }, "description": "الشخصيات المشاركة في المشهد" },
+          "background": { "type": "string", "description": "وصف الخلفية" },
+          "text_position": { "type": "string", "enum": ["bottom", "top", "side", "overlay"], "description": "مكان النص بالنسبة للصورة" },
+          "final_image": { "type": "string", "description": "مسار الصورة النهائية بعد التوليد" },
+          "generation_status": { "type": "string", "enum": ["pending", "generating", "done", "failed"], "default": "pending" },
+          "retry_count": { "type": "integer", "minimum": 0, "maximum": 3, "default": 0, "description": "عدد محاولات إعادة التوليد عند الفشل (بحد أقصى 3 — T42)" },
+          "error_log": { "type": "string", "description": "سجل آخر خطأ عند فشل التوليد" }
+        }
+      }
+    },
+    "production": {
+      "type": "object",
+      "properties": {
+        "pdf_output": { "type": "string", "description": "مسار ملف PDF النهائي الجاهز للطباعة" },
+        "qr_code": { "type": "string", "description": "مسار صورة QR (مستقبلي)" },
+        "cost_estimate": { "type": "number", "description": "تكلفة الإنتاج التقديرية" },
+        "generation_time_sec": { "type": "integer", "description": "زمن الإنتاج الكلي بالثواني" }
+      }
+    }
+  }
+}
